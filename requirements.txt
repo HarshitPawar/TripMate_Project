@@ -1,0 +1,16 @@
+
+langgraph
+langchain
+langchain-google-genai
+langchain-chroma
+langchain-community
+langchain-text-splitters
+google-genai
+chromadb
+python-dotenv
+pydantic
+pytest
+pytest-mock
+pypdf
+python-docx
+streamlit
