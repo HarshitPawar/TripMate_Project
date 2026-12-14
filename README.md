@@ -17,6 +17,8 @@ The agent dynamically decides which tools to use based on the user's query. It c
 - Streamlit — User interface
 - Pytest — Testing
 
+![alt text](<app/TripMate Travel Assistant Architecture.png>)
+
 ## Architecture
 
 ```text
