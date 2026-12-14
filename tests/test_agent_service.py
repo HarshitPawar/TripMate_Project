@@ -61,7 +61,7 @@ def test_build_execution_trace():
 
 def test_run_tripmate_success(monkeypatch):
     class FakeAgent:
-        def invoke(self, inputs):
+        def invoke(self, inputs, config = None):
             return {
                 "messages": [
                     SimpleNamespace(
@@ -86,12 +86,12 @@ def test_run_tripmate_success(monkeypatch):
 
 def test_run_tripmate_with_tool(monkeypatch):
     class FakeAgent:
-        def invoke(self, inputs):
+        def invoke(self, inputs, config = None):
             return {
                 "messages": [
                     SimpleNamespace(
                         type="ai",
-                        content="",
+                        content="Hello I am tripmate.",
                         tool_calls=[
                             {
                                 "name": "destination_guide_tool",

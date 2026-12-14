@@ -61,7 +61,7 @@ def load_pdf_file(file_path: Path):
                 "page": page_number
             })
 
-        return pages
+    return pages
 
 def load_docx_file(file_path: Path):
     """Extract text from a DOCX document."""

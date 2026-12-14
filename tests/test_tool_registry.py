@@ -1,6 +1,7 @@
 
 from app.agent import tool_registry
-
+from pydantic import ValidationError
+import pytest
 
 def test_destination_tool_success(monkeypatch):
     def fake_search(query):
@@ -82,9 +83,8 @@ def test_weather_tool_failure(monkeypatch):
 
 
 def test_weather_tool_validation():
-    result = tool_registry.weather_forecast_tool.invoke({
-        "city": "T",
-        "date_or_month": "tomorrow",
-    })
-
-    assert result["ok"] is False
+    with pytest.raises(ValidationError):
+        tool_registry.weather_forecast_tool.invoke({
+            "city": "T",
+            "date_or_month": "tomorrow",
+        })
